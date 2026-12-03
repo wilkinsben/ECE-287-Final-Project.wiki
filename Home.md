@@ -12,13 +12,16 @@ Our goal was to create a game using a Finite State Machine on a DE1-SoC board an
 In ECE 287, a main portion of the class has been dedicated to learning all the tools necessary to create finite state machines (FSM). We have learned the fundamentals of what makes a digital system function, down to the most basic circuit gates and binary numbers. In this project, we were able to put what we learned in this class to use by creating our own game on the DE1-SoC board utilizing an FSM. An FSM lets us break the game into steps, and the game keeps moving between those states until the player either completes the game or loses.
 
 ## Design Process
-- We had to get the VGA port running, and we were able to get a blank blue screen of the correct dimensions.
-- We added a paddle and made sure it moved with the keys and actually stopped when the edge hit the wall.
-- We added a ball that bounced off the walls, including the bottom one, making sure it didn't do anything weird.
+- We had to get the VGA port running, and we were able to get a blank blue screen of the correct dimensions. 
+- We created the game FSM top file to control everything we would add: serving the ball, losing lives, game over, and winning.
+- We added a paddle and made sure it moved with the keys and actually stopped when it hit the wall.
+- We added a ball that bounced off the walls, including the bottom one, making sure it didn’t do anything weird 
 - We added the bricks: 10 columns and 5 rows, each brick 64 x 16 pixels. Then we made the ball bounce off them and make them disappear.
-- We added the game FSM that controls everything: serving the ball, losing lives, game over, and winning.
-- We added 3 levels with unbreakable steel bricks, plus a score and lives on the HEX displays.
-- We tested in simulation and on the board. Whenever something weird happened (like the ball getting stuck), we fixed it and tested again.
+Made it so you “won” when the bricks were gone, and “lose” when the ball hit the bottom 
+- We adjusted the speed of the ball to what we felt made the game entertaining and stimulating but not too hard. 
+- We added 2 extra levels with unbreakable steel bricks and different layouts, plus a score and lives on the monitor and HEX displays.
+
+- Each time we implemented one of these steps, we ran and tested it on the board/monitor. Whenever something weird happened, like the ball getting stuck, the paddle moving through the wall, or the ball not bouncing in the way we wanted, we would troubleshoot and test again. This process was repeated until all of the above 
 
 ## Design Description
 
