@@ -34,7 +34,10 @@
 ...
 
 ## Pictures and Video
-[![Brick Blaster demo](https://youtu.be/pYN-nrVFado)
+
+[![Brick Blaster demo video](https://img.youtube.com/vi/pYN-nrVFado/0.jpg)](https://youtu.be/pYN-nrVFado)
+
+*Click the picture to watch the demo on YouTube.*
 
 ![The board](images/board.jpg)
 
