@@ -65,4 +65,4 @@ Brick Blaster used almost everything we learned in ECE 287: an FSM, registers, c
 - Dr. Peter Jamieson, "DE1_SoC_sets_up_pins.qsf": the pin assignments for the DE1-SoC board.
 - "seven_segment.v" was based on the seven-segment decoder from our ECE 287 labs.
 - AI help: we used Claude (by Anthropic) to help write and debug the Verilog code and the testbenches we used for simulation, and to help us understand how parts like VGA timing and collision detection work. We reviewed the code, tested every part ourselves on the board and in simulation, and made design decisions like the paddle zones, ball speeds, and level layouts.
-- Our code: [GitHub repository](https://github.com/USERNAME/REPO)
+- Our code: [GitHub repository](https://github.com/wilkinsben/ECE-287-FINAL-PROJECT)
