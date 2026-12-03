@@ -1,7 +1,7 @@
 # Brick Blaster – ECE 287 Final Project
 **Ben Wilkins and Simon Lang** · Miami University · Fall 2026
 
-![Brick Blaster at the start of level 1](https://github.com/USERNAME/REPO/blob/main/images/level1_start.jpg?raw=true)
+![Brick Blaster at the start of level 1](https://github.com/wilkinsben/ECE-287-FINAL-PROJECT/blob/main/images/level1_start.jpg?raw=true)
 
 **Contents:** [Problem Description](#problem-description) · [Background](#background) · [Design Process](#design-process) · [Design Description](#design-description) · [Results](#results) · [Conclusion](#conclusion) · [Video](#video) · [Citations](#citations)
 
@@ -36,22 +36,22 @@ The ball is an 8 x 8 square, and its position is its top left corner. For motion
 The ball moves once per frame (60 times a second), so it moves smoothly across the screen. It starts sitting on the paddle until you press KEY1 to launch it. If it falls past the paddle, you lose a life, and it goes back on the paddle. One problem we had was the ball getting stuck in the same path forever, especially above the steel bricks. To fix it, we added an LFSR (a pseudo-random number generator), so when the ball hits steel or the ceiling, it picks a random angle (speed ratio) to bounce at.
 
 
-![The ball in play on level 1](https://github.com/USERNAME/REPO/blob/main/images/level1_ball_in_play.jpg?raw=true)
+![The ball in play on level 1](https://github.com/wilkinsben/ECE-287-FINAL-PROJECT/blob/main/images/level1_ball_in_play.jpg?raw=true)
 
 ### Bricks
 The wall is 10 x 5 = 50 bricks, stored as two 50-bit registers: one says which bricks are still there and the other says which ones are steel. Since the bricks are 64 pixels wide and 16 tall, we can find which brick the ball is in just by looking at certain bits of its x and y position, without doing any division. To check collisions, we look at two points on the ball: one on the top or bottom edge, which tells us if it hit the top or bottom of a brick, and one on the side, which tells us if it hit the side. If both points land in the same brick, the ball hit a corner. We flip the direction on whichever side the ball barely went into. Normal bricks disappear and add a point, and steel bricks just bounce the ball. There are 3 levels: a full wall, a pyramid behind a row of steel, and a fortress with steel pillars.
 
-![Breaking bricks on level 1](https://github.com/USERNAME/REPO/blob/main/images/level1_breaking_bricks.jpg?raw=true)
+![Breaking bricks on level 1](https://github.com/wilkinsben/ECE-287-FINAL-PROJECT/blob/main/images/level1_breaking_bricks.jpg?raw=true)
 
 ### Game FSM
 The game is controlled by an FSM with 12 states. It starts in INIT (3 lives, level picked by switches SW9 and SW8), loads the level, then waits in SERVE until you launch the ball. In PLAY it watches for two things. If the ball is lost, it takes away a life and goes back to SERVE, or to GAME OVER if you're out of lives. If all the breakable bricks are gone, it goes to the next level, or to WIN after level 3. The screen turns green when you win and red when you lose. The current state also shows on the red LEDs, which helped a lot with debugging.
 
-![The red game over screen, with gray steel bricks left](https://github.com/USERNAME/REPO/blob/main/images/game_over_screen.jpg?raw=true)
+![The red game over screen, with gray steel bricks left](https://github.com/wilkinsben/ECE-287-FINAL-PROJECT/blob/main/images/game_over_screen.jpg?raw=true)
 
 ### Score and Displays
 The score is kept as three decimal digits instead of one binary number, so each digit goes straight to a seven segment display without any converting. HEX4 shows lives, HEX3 shows the level, and HEX2–HEX0 show the score. There's no memory for the picture. Every pixel's color is decided while the monitor is drawing it, based on where the ball, paddle, and bricks are.
 
-![The DE1-SoC board showing lives, level, and score on the HEX displays](https://github.com/USERNAME/REPO/blob/main/images/board_2.jpg?raw=true)
+![The DE1-SoC board showing lives, level, and score on the HEX displays](https://github.com/wilkinsben/ECE-287-FINAL-PROJECT/blob/main/images/board_2.jpg?raw=true)
 
 ## Results
 We were able to make a fully functional brick breaker game that uses the VGA port on the DE1-SoC board to display a series of bricks, a paddle, and a ball. The player is able to use the key inputs on the board to launch the ball from a starting position on the paddle and then move the paddle left and right to keep bouncing the ball back up at 4 different angles (from the paddle's 4 different zones). We were able to get through all 3 levels. Our testbench that played the game automatically also cleared every level, got the max score of 96, and never broke a steel brick. Some things we had to change along the way: the ball got stuck bouncing above the steel bricks, it slid along inside the steel pillars, and some levels had bricks the ball could never reach. We fixed these with the random bounce angle, the corner collision rule, and by redesigning the levels. If we had more time, we would add bricks that take two hits, use a keyboard instead of the buttons, and add sound.
